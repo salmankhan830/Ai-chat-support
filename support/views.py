@@ -7,6 +7,7 @@ import time
 from orders.models import Order
 from.event_queue import subscribe,unsubscribe,publish
 from .agents import run_support_agent
+from .langchain_agents import run_support_agent_langchain
 from .models import Conversation,Message
 
 
@@ -26,7 +27,9 @@ def chat(request,order_id):
         publish(conversation.id, event)
 
         # send user message and conversation to LLM
-        reply= run_support_agent(user_message, conversation.id,order_id,request.user.id)
+        # reply= run_support_agent(user_message, conversation.id,order_id,request.user.id)
+
+        reply = run_support_agent_langchain(user_message, conversation.id,order_id,request.user.id)
         #store the LLm reply
         Message.objects.create(conversation=conversation, role="agent", content=reply)
 
