@@ -20,10 +20,12 @@ from django.contrib import admin
 from django.urls import path
 from django.urls import include
 from django.contrib.auth import views as auth_views
+from django.views.generic import RedirectView
+
 from . import views
 
 urlpatterns = [
-    # path('', views.home, name='home'),
+    path('', RedirectView.as_view(pattern_name='login', permanent=False)) ,
     path('admin/', admin.site.urls),
     path('login/', auth_views.LoginView.as_view(template_name='Login.html') ,name='login'),
     path('logout/',auth_views.LogoutView.as_view(),name='logout'),
